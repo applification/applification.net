@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { buildContactHref, isContactWorkflowAvailable } from "@/lib/contact";
+import { contractPositioning } from "@/lib/contract-positioning";
 
 type ContractCtaProps = {
   actionLabel?: string;
@@ -12,8 +13,8 @@ type ContractCtaProps = {
 
 export function ContractCta({
   actionLabel = "Discuss a contract",
-  description = "Open to upcoming remote UK contracts through Applification Ltd. I join your team to build React and Next.js products, improve existing frontends and deliver production AI.",
-  eyebrow = "OPEN TO UPCOMING CONTRACTS · REMOTE UK",
+  description = "Happy to discuss future remote UK contracts through Applification Ltd. I join your team to build React and Next.js products, improve existing frontends and deliver production AI.",
+  eyebrow = `${contractPositioning.availability.toUpperCase()} · REMOTE UK`,
   layout = "default",
   title = "Need a senior engineer for your next release?",
   variant = "accent",

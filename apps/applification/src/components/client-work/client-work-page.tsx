@@ -439,8 +439,8 @@ export function ClientWorkContractCta() {
     <div data-client-work-section="contract-action">
       <ContractCta
         actionLabel="Start a conversation"
-        description="Remote contracts across the UK. Hybrid considered in North East England."
-        eyebrow="AVAILABLE FOR CONTRACT WORK"
+        description="Happy to discuss future work. Remote contracts across the UK. Hybrid considered in North East England."
+        eyebrow={contractPositioning.availability.toUpperCase()}
         layout="wide"
         title="Need a senior product engineer to turn an AI idea into working software?"
       />
