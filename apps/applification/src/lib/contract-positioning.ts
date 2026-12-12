@@ -1,7 +1,7 @@
 export const personalLinkedInUrl = "https://www.linkedin.com/in/hudsond/";
 
 export const contractPositioning = {
-  availability: "Open to upcoming contracts",
+  availability: "Under contract until April 2027",
   contractBasis: "Through Applification Ltd",
   location: "Remote UK",
   role: "Senior Contract AI Product Engineer",
