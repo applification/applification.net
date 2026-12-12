@@ -147,7 +147,8 @@ function createInput(overrides: Partial<ContractCvReviewInput> = {}): ContractCv
 }
 
 async function listEvents(runId: string) {
-  const { data } = await getWorld().events.list({
+  const world = await getWorld();
+  const { data } = await world.events.list({
     runId,
     pagination: { limit: 1000 },
     resolveData: "none",
@@ -231,7 +232,7 @@ describe("contract CV review workflow", () => {
     const { run, token } = await startAndWaitForDecision(input);
 
     const hook = await getHookByToken(token);
-    expect(hook.metadata).toEqual(
+    expect(await hook.metadata).toEqual(
       expect.objectContaining({
         kind: "contract_cv_review",
         enquiryId: input.enquiryId,
