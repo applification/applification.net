@@ -39,7 +39,7 @@ describe("loading the private owner review", () => {
 
   it("loads a live hook without resuming it", async () => {
     vi.stubEnv("CONTACT_OWNER_REVIEW_SECRET", secret);
-    const getHook = vi.fn().mockResolvedValue({ metadata: review });
+    const getHook = vi.fn().mockResolvedValue({ metadata: Promise.resolve(review) });
     const capability = createOwnerReviewCapability(capabilityPayload, secret);
 
     await expect(loadOwnerCvReview(capability, { now: 1_000, getHook })).resolves.toEqual({
@@ -53,7 +53,7 @@ describe("loading the private owner review", () => {
   it("rejects forged, expired, stale and mismatched capabilities", async () => {
     vi.stubEnv("CONTACT_OWNER_REVIEW_SECRET", secret);
     const capability = createOwnerReviewCapability(capabilityPayload, secret);
-    const getHook = vi.fn().mockResolvedValue({ metadata: review });
+    const getHook = vi.fn().mockResolvedValue({ metadata: Promise.resolve(review) });
 
     await expect(loadOwnerCvReview(`${capability}x`, { now: 1_000, getHook })).resolves.toBeNull();
     await expect(loadOwnerCvReview(capability, { now: 2_000, getHook })).resolves.toBeNull();
@@ -66,7 +66,7 @@ describe("loading the private owner review", () => {
     await expect(
       loadOwnerCvReview(capability, {
         now: 1_000,
-        getHook: vi.fn().mockResolvedValue({ metadata: { ...review, enquiryId: "other" } }),
+        getHook: vi.fn().mockResolvedValue({ metadata: Promise.resolve({ ...review, enquiryId: "other" }) }),
       }),
     ).resolves.toBeNull();
   });

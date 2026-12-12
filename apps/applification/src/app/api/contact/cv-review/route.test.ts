@@ -65,7 +65,7 @@ describe("owner CV decision", () => {
   beforeEach(() => {
     vi.stubEnv("CONTACT_OWNER_REVIEW_SECRET", secret);
     vi.stubEnv("CONTACT_ATTACHMENT_ACCESS_SECRET", undefined);
-    mocks.getHookByToken.mockResolvedValue({ token: hookToken, metadata: review });
+    mocks.getHookByToken.mockResolvedValue({ token: hookToken, metadata: Promise.resolve(review) });
     mocks.resume.mockResolvedValue({ token: hookToken });
   });
   afterEach(() => {
