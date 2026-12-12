@@ -20,7 +20,7 @@ export async function loadOwnerCvReview(
 
   try {
     const hook = await (options.getHook ?? getHookByToken)(capability.hookToken);
-    const review = contactCvReviewMetadataSchema.safeParse(hook.metadata);
+    const review = contactCvReviewMetadataSchema.safeParse(await hook.metadata);
     if (!review.success || review.data.enquiryId !== capability.enquiryId) return null;
 
     return {
